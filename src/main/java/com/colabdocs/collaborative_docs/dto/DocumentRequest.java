@@ -1,4 +1,7 @@
 package com.colabdocs.collaborative_docs.dto;
 
-public record DocumentRequest(String title, String content) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record DocumentRequest(@NotBlank @Size(max = 255) String title, String content) {
 }

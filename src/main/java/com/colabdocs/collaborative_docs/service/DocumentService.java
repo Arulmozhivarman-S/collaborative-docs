@@ -14,7 +14,7 @@ public class DocumentService {
 
     private final DocumentRepository repository;
 
-    DocumentService(DocumentRepository repository){
+    public DocumentService(DocumentRepository repository){
         this.repository = repository;
     }
 

@@ -4,6 +4,7 @@ import com.colabdocs.collaborative_docs.dto.DocumentRequest;
 import com.colabdocs.collaborative_docs.dto.DocumentResponse;
 import com.colabdocs.collaborative_docs.entity.Document;
 import com.colabdocs.collaborative_docs.service.DocumentService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -24,7 +25,7 @@ public class DocumentController {
     }
 
     @PostMapping
-    public ResponseEntity<DocumentResponse> addDocument(@RequestBody DocumentRequest request){
+    public ResponseEntity<DocumentResponse> addDocument(@Valid @RequestBody DocumentRequest request){
         Document document = documentService.createDocument(request.title(), request.content());
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -48,7 +49,7 @@ public class DocumentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DocumentResponse> updateDocument(@PathVariable UUID id, @RequestBody DocumentRequest documentRequest){
+    public ResponseEntity<DocumentResponse> updateDocument(@PathVariable UUID id,@Valid @RequestBody DocumentRequest documentRequest){
         Document updated = documentService.updateDocument(id, documentRequest.title(), documentRequest.content());
         return ResponseEntity.ok().body(DocumentResponse.from(updated));    }
 
